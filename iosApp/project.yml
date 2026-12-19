@@ -1,0 +1,75 @@
+name: PoLangCamera
+options:
+  bundleIdPrefix: com.polang
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: en
+  knownRegions: ["Base", "en", "zh-Hans", "zh-Hant", "es", "fr"]
+  createIntermediateGroups: true
+
+targets:
+  PoLangCamera:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: PoLang
+      - path: PrivacyInfo.xcprivacy
+    dependencies:
+      - framework: Frameworks/MNN.framework
+        embed: false
+      - sdk: Metal.framework
+      - sdk: AVFoundation.framework
+      - sdk: Photos.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.polang.camera
+        PRODUCT_NAME: "PoLangCamera"
+        INFOPLIST_KEY_CFBundleDisplayName: "Polang Camera"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: "YES"
+        INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_NSCameraUsageDescription: "Polang Camera needs camera access for live preview and photo capture."
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Polang Camera reads your latest photo for the gallery shortcut."
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "Polang Camera saves captured photos to your library."
+        OTHER_LDFLAGS: ["-ObjC", "$(inherited)"]
+        FRAMEWORK_SEARCH_PATHS: ["$(SRCROOT)/Frameworks", "$(inherited)"]
+        SWIFT_OBJC_BRIDGING_HEADER: "PoLang/PoLang-Bridging-Header.h"
+        CLANG_CXX_LANGUAGE_STANDARD: "gnu++17"
+
+  PoLangCameraTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: PoLangTests
+    dependencies:
+      - target: PoLangCamera
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: "YES"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/PoLangCamera.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PoLangCamera"
+        FRAMEWORK_SEARCH_PATHS: ["$(SRCROOT)/Frameworks", "$(inherited)"]
+        OTHER_LDFLAGS: ["-ObjC", "$(inherited)"]
+
+schemes:
+  PoLangCamera:
+    build:
+      targets:
+        PoLangCamera: all
+        PoLangCameraTests: [test]
+    test:
+      targets:
+        - PoLangCameraTests
+  PoLangCameraUnitTests:
+    build:
+      targets:
+        PoLangCamera: all
+        PoLangCameraTests: [test]
+    test:
+      targets:
+        - PoLangCameraTests

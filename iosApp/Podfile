@@ -1,0 +1,6 @@
+platform :ios, '16.0'
+
+target 'PoLangCamera' do
+  use_frameworks!
+  pod 'MediaPipeTasksVision', '~> 0.10.14'
+end

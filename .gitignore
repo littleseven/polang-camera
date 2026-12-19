@@ -1,0 +1,38 @@
+# Gradle / Android
+.gradle/
+build/
+**/build/
+local.properties
+*.jks
+*.keystore
+captures/
+
+# Xcode / iOS
+DerivedData/
+iosApp/build/
+iosApp/Pods/
+*.xcuserstate
+xcuserdata/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Runtime data and diagnostics
+*.log
+*.db
+*.db-shm
+*.db-wal
+*.tmp
+.tmp/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+**/secrets.properties
+
+# CMake / native incremental state
+.cxx/
+**/.cxx/
