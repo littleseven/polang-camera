@@ -3,6 +3,7 @@
 Polang Camera is the standalone camera and on-device beauty application split from PoLang.
 
 - Native Android host with CameraX, Compose and the existing beauty engine.
+- Voice control is visible by default but starts disabled; tapping the voice button explicitly enables it.
 - Native iOS host with AVFoundation, Metal and on-device face landmarks.
 - No PoLang account, server, gallery organizer, chat runtime, signing material or user data.
 
@@ -24,7 +25,7 @@ iOS:
 cd iosApp
 xcodegen generate
 pod install
-xcodebuild -workspace PoLang.xcworkspace -scheme PoLang \
+xcodebuild -workspace PoLangCamera.xcworkspace -scheme PoLangCamera \
   -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
 ```
 

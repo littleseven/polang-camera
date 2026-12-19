@@ -13,5 +13,5 @@
 ## 验证
 
 - Android：`./gradlew :androidApp:testDebugUnitTest :androidApp:assembleDebug`
-- iOS：`xcodegen generate && pod install`，再用 workspace 编译。
+- iOS：`xcodegen generate && pod install`，再用 `PoLangCamera.xcworkspace` 的 `PoLangCamera` / `PoLangCameraUnitTests` scheme 编译。
 - MNN framework 仅支持真机 arm64，模拟器链接失败需要明确报告。

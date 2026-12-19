@@ -43,7 +43,7 @@ class CameraSettingsStore(context: Context) {
     val roiStageConfigFlow = stageFlow("roi_stage", StageConfig.defaultRoi())
     val landmarkStageConfigFlow = stageFlow("landmark_stage", StageConfig.defaultLandmark())
     val voiceCommandModeFlow = enumFlow("voice_mode", VoiceCommandMode.DISABLED)
-    val voiceEntryEnabledFlow = booleanFlow("voice_entry", false)
+    val voiceEntryEnabledFlow = booleanFlow("voice_entry", true)
     val cameraMemoryStateFlow = preferenceFlow(CAMERA_MEMORY) { readCameraMemory(it) }
 
     suspend fun updateCameraMemoryState(state: CameraMemoryState) = withContext(Dispatchers.IO) {
